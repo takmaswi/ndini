@@ -432,6 +432,51 @@ export const en = {
         "Thank you, that was a joy to do together.",
         "Wonderful. You did that so well.",
       ],
+      colours: { red: "Red", orange: "Orange", yellow: "Yellow", green: "Green", blue: "Blue", purple: "Purple", brown: "Brown", white: "White" },
+      piece: "Piece {n}",
+      place: "Place {n}",
+      card: "Card {n}",
+      region: "Shape {n}",
+      // Built in content, used when the family has not added their own.
+      defaults: {
+        proverbs: [
+          { start: "Many hands", end: "make light work", options: ["make a big noise", "are always busy"] },
+          { start: "Where there is a will", end: "there is a way", options: ["there is a road", "there is a meal"] },
+          { start: "Better late", end: "than never", options: ["than sorry", "than tomorrow"] },
+          { start: "A friend in need", end: "is a friend indeed", options: ["is a friend at home", "is a busy friend"] },
+        ],
+        songs: [
+          { start: "Amazing grace, how sweet the sound", end: "that saved a wretch like me", options: ["that rings across the hill", "that fills the morning air"] },
+          { start: "What a friend we have in Jesus", end: "all our sins and griefs to bear", options: ["all the day and all the night", "singing gladly all the way"] },
+          { start: "Should old acquaintance be forgot", end: "and never brought to mind", options: ["and left out in the rain", "and sent away from home"] },
+        ],
+        sorts: [
+          {
+            title: "Kitchen or garden",
+            groups: ["Kitchen", "Garden"],
+            items: [
+              { label: "Cup", group: 0, icon: "cup" },
+              { label: "Cooking pot", group: 0, icon: "pot" },
+              { label: "Spoon and fork", group: 0, icon: "utensils" },
+              { label: "Spade", group: 1, icon: "spade" },
+              { label: "Flowers", group: 1, icon: "flower" },
+              { label: "Tree", group: 1, icon: "tree" },
+            ],
+          },
+          {
+            title: "Day or night",
+            groups: ["Day", "Night"],
+            items: [
+              { label: "Sun", group: 0, icon: "sun" },
+              { label: "Sunrise", group: 0, icon: "sunrise" },
+              { label: "Breakfast", group: 0, icon: "egg" },
+              { label: "Moon", group: 1, icon: "moon" },
+              { label: "Stars", group: 1, icon: "star" },
+              { label: "Bed", group: 1, icon: "bed" },
+            ],
+          },
+        ],
+      },
     },
     calm: {
       title: "You are safe",

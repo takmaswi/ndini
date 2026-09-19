@@ -23,3 +23,4 @@ public/swe-worker*
 
 .DS_Store
 Thumbs.db
+tests/scratch/

@@ -1,4 +1,5 @@
-const DEVICE_KEY = "ndini.companion.circle";
+const CIRCLE_KEY = "ndini.companion.circle";
+const LOCK_KEY = "ndini.companion.locked";
 
 function storage(): Storage | null {
   try {
@@ -9,17 +10,19 @@ function storage(): Storage | null {
 }
 
 export function getCompanionCircle(): string | null {
-  return storage()?.getItem(DEVICE_KEY) ?? null;
+  return storage()?.getItem(CIRCLE_KEY) ?? null;
 }
 
 export function setCompanionCircle(circleId: string): void {
-  storage()?.setItem(DEVICE_KEY, circleId);
+  storage()?.setItem(CIRCLE_KEY, circleId);
 }
 
-export function clearCompanionCircle(): void {
-  storage()?.removeItem(DEVICE_KEY);
+/** While locked, opening the installed app goes straight to the Companion. */
+export function setCompanionLocked(locked: boolean): void {
+  if (locked) storage()?.setItem(LOCK_KEY, "1");
+  else storage()?.removeItem(LOCK_KEY);
 }
 
 export function isCompanionDevice(): boolean {
-  return Boolean(getCompanionCircle());
+  return storage()?.getItem(LOCK_KEY) === "1" && Boolean(getCompanionCircle());
 }
