@@ -7,7 +7,8 @@ const baseURL = process.env.E2E_BASE_URL ?? `http://localhost:${PORT}`;
 // and the local Supabase stack with the demo seed.
 export default defineConfig({
   testDir: "tests",
-  testMatch: ["e2e/**/*.spec.ts", "scratch/**/*.spec.ts"],
+  // Set E2E_SCRATCH=1 to also run local screenshot scripts in tests/scratch.
+  testMatch: process.env.E2E_SCRATCH ? ["e2e/**/*.spec.ts", "scratch/**/*.spec.ts"] : ["e2e/**/*.spec.ts"],
   fullyParallel: false,
   workers: 1,
   retries: process.env.CI ? 1 : 0,
