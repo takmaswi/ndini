@@ -16,6 +16,7 @@
     "db:start": "supabase start",
     "db:stop": "supabase stop",
     "db:reset": "supabase db reset",
+    "functions:serve": "supabase functions serve --env-file supabase/functions/.env",
     "env:local": "tsx scripts/setup-env.ts",
     "seed:demo": "tsx scripts/seed-demo.ts",
     "vapid": "tsx scripts/gen-vapid.ts",

@@ -19,7 +19,7 @@ export default function SafetyPage() {
         <PageHeader title={t("safety.title")} />
         <section className="flex flex-col gap-3">
           <SectionTitle>{t("safety.card")}</SectionTitle>
-          <div className="grid gap-4 lg:grid-cols-[1fr_auto]">
+          <div className="grid items-start gap-4 lg:grid-cols-[minmax(0,1fr)_280px]">
             <EmergencyCardEditor showToken={showToken} />
             {token && can.seeHealth ? <QrPanel circleId={circle.id} token={token} /> : null}
           </div>
