@@ -2019,6 +2019,10 @@ export type Database = {
         }
         Returns: undefined
       }
+      mark_setup: {
+        Args: { p_circle: string; p_section: string; p_state: string }
+        Returns: Json
+      }
       preview_invite: { Args: { p_code: string }; Returns: Json }
       raise_alert: {
         Args: { p_circle: string; p_kind: string; p_note?: string }

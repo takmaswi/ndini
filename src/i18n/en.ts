@@ -64,6 +64,14 @@ export const en = {
     theme: "Theme",
   },
 
+  time: {
+    oclock: "{hour} o'clock",
+    quarterPast: "quarter past {hour}",
+    halfPast: "half past {hour}",
+    quarterTo: "quarter to {hour}",
+    hours: ["twelve", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten", "eleven", "twelve"],
+  },
+
   landing: {
     title: "Ndini",
     lead: "A calm companion screen for a person living with dementia, and a shared workspace for the family, carers and friends around them.",
