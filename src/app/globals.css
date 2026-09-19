@@ -1,0 +1,199 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
+/* Workspace tokens: calm, warm, trustworthy. Contrast checked for WCAG AA. */
+:root {
+  --bg: #faf6ef;
+  --surface: #ffffff;
+  --surface-2: #f3ede3;
+  --ink: #1b2528;
+  --muted: #4f5d63;
+  --border: #ddd3c4;
+  --primary: #0e5b58;
+  --primary-hover: #0a4745;
+  --primary-ink: #ffffff;
+  --primary-soft: #e0efed;
+  --accent: #b5541c;
+  --accent-soft: #fbe9dc;
+  --danger: #a4231a;
+  --danger-soft: #fbe4e1;
+  --success: #276b42;
+  --success-soft: #e1f1e6;
+  --warning: #8a5300;
+  --warning-soft: #fdf0d6;
+  --focus: #b5541c;
+  color-scheme: light;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0e1719;
+    --surface: #152225;
+    --surface-2: #1c2c30;
+    --ink: #eef3f2;
+    --muted: #a9b8ba;
+    --border: #2f4146;
+    --primary: #5cc0b9;
+    --primary-hover: #7fd0ca;
+    --primary-ink: #04201e;
+    --primary-soft: #183836;
+    --accent: #f0a366;
+    --accent-soft: #3a2616;
+    --danger: #ff8a80;
+    --danger-soft: #3b1917;
+    --success: #7ed39b;
+    --success-soft: #16301f;
+    --warning: #f5c26b;
+    --warning-soft: #382a10;
+    --focus: #f0a366;
+    color-scheme: dark;
+  }
+}
+
+[data-theme="dark"] {
+  --bg: #0e1719;
+  --surface: #152225;
+  --surface-2: #1c2c30;
+  --ink: #eef3f2;
+  --muted: #a9b8ba;
+  --border: #2f4146;
+  --primary: #5cc0b9;
+  --primary-hover: #7fd0ca;
+  --primary-ink: #04201e;
+  --primary-soft: #183836;
+  --accent: #f0a366;
+  --accent-soft: #3a2616;
+  --danger: #ff8a80;
+  --danger-soft: #3b1917;
+  --success: #7ed39b;
+  --success-soft: #16301f;
+  --warning: #f5c26b;
+  --warning-soft: #382a10;
+  --focus: #f0a366;
+  color-scheme: dark;
+}
+
+/* Companion: high contrast, AAA text contrast, plain backgrounds. */
+.companion {
+  --bg: #fffdf8;
+  --surface: #ffffff;
+  --surface-2: #f4efe4;
+  --ink: #111111;
+  --muted: #333333;
+  --border: #111111;
+  --primary: #0b4a8f;
+  --primary-hover: #083a70;
+  --primary-ink: #ffffff;
+  --primary-soft: #e3edf8;
+  --accent: #111111;
+  --focus: #b5541c;
+  color-scheme: light;
+  font-size: var(--companion-base, 26px);
+}
+
+.companion[data-contrast="dark"] {
+  --bg: #000000;
+  --surface: #111111;
+  --surface-2: #1c1c1c;
+  --ink: #ffffff;
+  --muted: #e6e6e6;
+  --border: #ffffff;
+  --primary: #9cc8ff;
+  --primary-hover: #c2ddff;
+  --primary-ink: #000000;
+  --primary-soft: #0d2440;
+  --accent: #ffffff;
+  color-scheme: dark;
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-line: var(--border);
+  --color-primary: var(--primary);
+  --color-primary-hover: var(--primary-hover);
+  --color-primary-ink: var(--primary-ink);
+  --color-primary-soft: var(--primary-soft);
+  --color-accent: var(--accent);
+  --color-accent-soft: var(--accent-soft);
+  --color-danger: var(--danger);
+  --color-danger-soft: var(--danger-soft);
+  --color-success: var(--success);
+  --color-success-soft: var(--success-soft);
+  --color-warning: var(--warning);
+  --color-warning-soft: var(--warning-soft);
+  --font-sans: var(--font-atkinson), ui-sans-serif, system-ui, "Segoe UI", Roboto, sans-serif;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  line-height: 1.55;
+  font-size: 1.0625rem;
+}
+
+:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
+
+::selection {
+  background: var(--primary-soft);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Companion never scrolls sideways and never uses swipe gestures. */
+.companion {
+  overscroll-behavior: none;
+  touch-action: manipulation;
+  line-height: 1.4;
+}
+
+.companion h1 {
+  font-size: 1.6em;
+  line-height: 1.2;
+  font-weight: 700;
+}
+
+.companion h2 {
+  font-size: 1.3em;
+  line-height: 1.25;
+  font-weight: 700;
+}
+
+.prose-ndini p {
+  margin: 0 0 0.9em;
+}
+
+.prose-ndini ul {
+  list-style: disc;
+  padding-left: 1.4em;
+  margin: 0 0 0.9em;
+}
+
+.prose-ndini li {
+  margin: 0.25em 0;
+}
+
+@media print {
+  .no-print {
+    display: none !important;
+  }
+}

@@ -1,0 +1,25 @@
+node_modules/
+.next/
+out/
+coverage/
+playwright-report/
+test-results/
+*.tsbuildinfo
+next-env.d.ts
+
+# secrets
+.env
+.env.local
+.env.*.local
+.env.test
+supabase/functions/.env
+supabase/.temp/
+supabase/.branches/
+
+# generated service worker
+public/sw.js
+public/sw.js.map
+public/swe-worker*
+
+.DS_Store
+Thumbs.db
