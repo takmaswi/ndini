@@ -59,10 +59,22 @@ export const en = {
     to: "To",
     all: "All",
     search: "Search",
+    on: "On",
+    off: "Off",
+    order: "Position in the list",
+    more: "Show more",
     themeLight: "Light",
     themeDark: "Dark",
     themeSystem: "Match device",
     theme: "Theme",
+  },
+
+  time: {
+    oclock: "{hour} o'clock",
+    quarterPast: "quarter past {hour}",
+    halfPast: "half past {hour}",
+    quarterTo: "quarter to {hour}",
+    hours: ["twelve", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten", "eleven", "twelve"],
   },
 
   landing: {
@@ -425,6 +437,51 @@ export const en = {
         "Thank you, that was a joy to do together.",
         "Wonderful. You did that so well.",
       ],
+      colours: { red: "Red", orange: "Orange", yellow: "Yellow", green: "Green", blue: "Blue", purple: "Purple", brown: "Brown", white: "White" },
+      piece: "Piece {n}",
+      place: "Place {n}",
+      card: "Card {n}",
+      region: "Shape {n}",
+      // Built in content, used when the family has not added their own.
+      defaults: {
+        proverbs: [
+          { start: "Many hands", end: "make light work", options: ["make a big noise", "are always busy"] },
+          { start: "Where there is a will", end: "there is a way", options: ["there is a road", "there is a meal"] },
+          { start: "Better late", end: "than never", options: ["than sorry", "than tomorrow"] },
+          { start: "A friend in need", end: "is a friend indeed", options: ["is a friend at home", "is a busy friend"] },
+        ],
+        songs: [
+          { start: "Amazing grace, how sweet the sound", end: "that saved a wretch like me", options: ["that rings across the hill", "that fills the morning air"] },
+          { start: "What a friend we have in Jesus", end: "all our sins and griefs to bear", options: ["all the day and all the night", "singing gladly all the way"] },
+          { start: "Should old acquaintance be forgot", end: "and never brought to mind", options: ["and left out in the rain", "and sent away from home"] },
+        ],
+        sorts: [
+          {
+            title: "Kitchen or garden",
+            groups: ["Kitchen", "Garden"],
+            items: [
+              { label: "Cup", group: 0, icon: "cup" },
+              { label: "Cooking pot", group: 0, icon: "pot" },
+              { label: "Spoon and fork", group: 0, icon: "utensils" },
+              { label: "Spade", group: 1, icon: "spade" },
+              { label: "Flowers", group: 1, icon: "flower" },
+              { label: "Tree", group: 1, icon: "tree" },
+            ],
+          },
+          {
+            title: "Day or night",
+            groups: ["Day", "Night"],
+            items: [
+              { label: "Sun", group: 0, icon: "sun" },
+              { label: "Sunrise", group: 0, icon: "sunrise" },
+              { label: "Breakfast", group: 0, icon: "egg" },
+              { label: "Moon", group: 1, icon: "moon" },
+              { label: "Stars", group: 1, icon: "star" },
+              { label: "Bed", group: 1, icon: "bed" },
+            ],
+          },
+        ],
+      },
     },
     calm: {
       title: "You are safe",
@@ -777,6 +834,7 @@ export const en = {
     currentMedicines: "Current medicines as prescribed",
     noEntries: "No entries in this period.",
     average: "{kind}: {entries} entries, average {avg} out of 5",
+    entriesOnly: "{kind}: {entries} entries",
     behaviourCount: "{count} behaviour entries",
     topTriggers: "Most common possible causes: {list}",
     incidents: "Incidents: {count}",
@@ -793,8 +851,10 @@ export const en = {
     weekOf: "Week of {date}",
     diaryLine: "{kind}: average {avg} out of 5 from {entries} notes.",
     behaviourLine: "{count} behaviour entries this week.",
+    behaviourLineOne: "1 behaviour entry this week.",
     medicineLine: "Medicines: {given} given, {missed} missed, {refused} refused.",
     visitsLine: "{count} visits.",
+    visitsLineOne: "1 visit.",
     quietWeek: "A quiet week with no diary notes.",
   },
 
@@ -983,6 +1043,7 @@ export const en = {
     aiHelp: "One switch turns every AI feature off for this circle.",
     aiCap: "Monthly AI spending limit in US dollars",
     aiSpent: "Spent this month: {amount} dollars of {cap}",
+    aiCapDefault: "the server default",
     aiNoKey: "AI needs an OpenRouter key on the server. Until then AI features stay unavailable.",
     notifications: "My notifications",
     notificationsHelp: "Choose what you want to hear about from this circle.",
@@ -1057,6 +1118,9 @@ export const en = {
     calmReply: "You are safe. You are at home, and people who love you are nearby. I have let them know you would like some company. Shall we listen to some music together?",
     medicineReply: "That is a good question for the people looking after you. I have let them know.",
     greeting: "Hello {name}. It is good to see you.",
+    gentleFallback: "It is lovely to talk with you. Shall we listen to some music together?",
+    storyTooShort: "Please add a few more notes first.",
+    defaultStoryTitle: "Life story",
   },
 
   notifications: {
@@ -1064,6 +1128,7 @@ export const en = {
     none: "No notifications.",
     markRead: "Mark as read",
     markAllRead: "Mark all as read",
+    unread: "New",
     types: {
       medicine_missed: { title: "Medicine {status}", body: "{medicine} was marked as {status}." },
       medicine_not_logged: { title: "Medicine not logged", body: "{medicine} is more than an hour late and not marked as given." },

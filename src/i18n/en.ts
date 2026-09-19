@@ -850,8 +850,10 @@ export const en = {
     weekOf: "Week of {date}",
     diaryLine: "{kind}: average {avg} out of 5 from {entries} notes.",
     behaviourLine: "{count} behaviour entries this week.",
+    behaviourLineOne: "1 behaviour entry this week.",
     medicineLine: "Medicines: {given} given, {missed} missed, {refused} refused.",
     visitsLine: "{count} visits.",
+    visitsLineOne: "1 visit.",
     quietWeek: "A quiet week with no diary notes.",
   },
 
@@ -1115,6 +1117,9 @@ export const en = {
     calmReply: "You are safe. You are at home, and people who love you are nearby. I have let them know you would like some company. Shall we listen to some music together?",
     medicineReply: "That is a good question for the people looking after you. I have let them know.",
     greeting: "Hello {name}. It is good to see you.",
+    gentleFallback: "It is lovely to talk with you. Shall we listen to some music together?",
+    storyTooShort: "Please add a few more notes first.",
+    defaultStoryTitle: "Life story",
   },
 
   notifications: {

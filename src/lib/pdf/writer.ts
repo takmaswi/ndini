@@ -14,11 +14,11 @@ const ACCENT = rgb(0.1, 0.3, 0.65);
 export function pdfSafe(text: string | null | undefined): string {
   if (!text) return "";
   return text
-    .replace(/[‘’‛]/g, "'")
-    .replace(/[“”‟]/g, '"')
-    .replace(/[‐-―−]/g, "-")
-    .replace(/…/g, "...")
-    .replace(/[   ]/g, " ")
+    .replace(/[\u2018\u2019\u201b]/g, "'")
+    .replace(/[\u201c\u201d\u201f]/g, '"')
+    .replace(/[\u2010-\u2015\u2212]/g, "-")
+    .replace(/\u2026/g, "...")
+    .replace(/[\u00a0\u2007\u202f]/g, " ")
     .replace(/\r/g, "")
     .replace(/[^\n\x20-\x7E\xA1-\xFF]/g, "");
 }
