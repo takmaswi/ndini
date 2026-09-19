@@ -26,12 +26,12 @@ export const DEMO_USERS = {
 
 const sb: SupabaseClient = createClient(URL_, KEY, { auth: { persistSession: false, autoRefreshToken: false } });
 
-function check<T>(res: { data: T; error: unknown }, what: string): T {
-  if (res.error) {
+function check<R extends { data: unknown; error: unknown }>(res: R, what: string): NonNullable<Extract<R, { error: null }>["data"]> {
+  if (res.error || res.data === null) {
     console.error(`Failed: ${what}`, res.error);
     process.exit(1);
   }
-  return res.data;
+  return res.data as NonNullable<Extract<R, { error: null }>["data"]>;
 }
 
 // Placeholder pictures ----------------------------------------------------------
