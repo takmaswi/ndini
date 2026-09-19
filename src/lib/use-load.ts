@@ -26,8 +26,9 @@ export function useLoad<T>(loader: () => Promise<T>, deps: unknown[]) {
   }, []);
 
   useEffect(() => {
+    // Loading data is the external system here. The caller controls when to reload through deps.
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     void run();
-    // The caller controls when to reload through deps.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, deps);
 

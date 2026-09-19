@@ -13,7 +13,7 @@ import { useLoad } from "@/lib/use-load";
 import { fromDateTimeLocal, parseTimes, toDateTimeLocal, formatTimes } from "@/lib/time";
 import { t } from "@/i18n";
 
-export type FieldType = "text" | "textarea" | "select" | "date" | "datetime" | "times" | "number" | "checkbox" | "lines" | "image" | "audio" | "tel" | "url" | "email";
+export type FieldType = "text" | "textarea" | "select" | "date" | "datetime" | "times" | "number" | "checkbox" | "lines" | "image" | "audio" | "tel" | "url" | "email" | "days" | "multi";
 
 export type FieldDef = {
   name: string;
@@ -29,10 +29,22 @@ export type FieldDef = {
 
 type Row = Record<string, unknown> & { id: string };
 
+/** Monday first. Values match JavaScript getDay (0 is Sunday). */
+const WEEK = [1, 2, 3, 4, 5, 6, 0];
+
+function weekdayName(day: number): string {
+  // 2024-01-07 was a Sunday.
+  return new Intl.DateTimeFormat("en-GB", { weekday: "short" }).format(new Date(2024, 0, 7 + day));
+}
+
 function fieldSchema(f: FieldDef): z.ZodTypeAny {
   switch (f.type) {
     case "checkbox":
       return z.boolean();
+    case "days":
+      return z.array(z.number()).min(1, t("app.required"));
+    case "multi":
+      return z.array(z.string());
     case "number":
       return f.required ? z.coerce.number() : z.union([z.coerce.number(), z.literal("")]).optional();
     case "image":
@@ -52,6 +64,8 @@ function fieldSchema(f: FieldDef): z.ZodTypeAny {
 export function toFormValue(f: FieldDef, value: unknown): unknown {
   if (value === null || value === undefined) {
     if (f.type === "checkbox") return Boolean(f.defaultValue ?? false);
+    if (f.type === "days") return [0, 1, 2, 3, 4, 5, 6];
+    if (f.type === "multi") return [];
     if (f.type === "image" || f.type === "audio") return null;
     return f.defaultValue ?? "";
   }
@@ -73,6 +87,9 @@ export function fromFormValue(f: FieldDef, value: unknown): unknown {
   switch (f.type) {
     case "checkbox":
       return Boolean(value);
+    case "days":
+    case "multi":
+      return value;
     case "times":
       return parseTimes(String(value ?? "")) ?? [];
     case "lines":
@@ -132,6 +149,66 @@ export function EntityForm({
               <input type="checkbox" className="size-5 accent-[var(--primary)]" {...form.register(f.name)} />
               <span className="font-semibold">{f.label}</span>
             </label>
+          );
+        }
+        if (f.type === "days") {
+          return (
+            <fieldset key={f.name} className={`flex flex-col gap-2 ${cls}`}>
+              <legend className="font-semibold">{f.label}</legend>
+              <Controller
+                control={form.control}
+                name={f.name}
+                render={({ field }) => {
+                  const days = (field.value as number[]) ?? [];
+                  return (
+                    <div className="flex flex-wrap gap-2">
+                      {WEEK.map((d) => (
+                        <label key={d} className="flex min-h-11 items-center gap-2 rounded-xl border border-line px-3">
+                          <input
+                            type="checkbox"
+                            className="size-5 accent-[var(--primary)]"
+                            checked={days.includes(d)}
+                            onChange={(e) => field.onChange(e.target.checked ? [...days, d].sort() : days.filter((x) => x !== d))}
+                          />
+                          {weekdayName(d)}
+                        </label>
+                      ))}
+                    </div>
+                  );
+                }}
+              />
+              {err ? <p className="text-sm font-semibold text-danger">{err}</p> : null}
+            </fieldset>
+          );
+        }
+        if (f.type === "multi") {
+          return (
+            <fieldset key={f.name} className={`flex flex-col gap-2 sm:col-span-2`}>
+              <legend className="font-semibold">{f.label}</legend>
+              {f.hint ? <p className="text-sm text-muted">{f.hint}</p> : null}
+              <Controller
+                control={form.control}
+                name={f.name}
+                render={({ field }) => {
+                  const chosen = (field.value as string[]) ?? [];
+                  return (
+                    <div className="flex flex-wrap gap-2">
+                      {f.options?.map((o) => (
+                        <label key={o.value} className="flex min-h-11 items-center gap-2 rounded-xl border border-line px-3">
+                          <input
+                            type="checkbox"
+                            className="size-5 accent-[var(--primary)]"
+                            checked={chosen.includes(o.value)}
+                            onChange={(e) => field.onChange(e.target.checked ? [...chosen, o.value] : chosen.filter((x) => x !== o.value))}
+                          />
+                          {o.label}
+                        </label>
+                      ))}
+                    </div>
+                  );
+                }}
+              />
+            </fieldset>
           );
         }
         if (f.type === "image" || f.type === "audio") {
@@ -228,6 +305,7 @@ export function EntityManager({
   emptyText,
   onChanged,
   columns = 1,
+  validate,
 }: {
   table: string;
   circleId: string;
@@ -244,6 +322,7 @@ export function EntityManager({
   emptyText?: string;
   onChanged?: () => void;
   columns?: 1 | 2 | 3;
+  validate?: (values: Record<string, unknown>) => string | null;
 }) {
   const [editing, setEditing] = useState<Row | "new" | null>(null);
   const filterKey = JSON.stringify(filter ?? {});
@@ -256,6 +335,8 @@ export function EntityManager({
   }, [table, circleId, filterKey]);
 
   async function save(values: Record<string, unknown>): Promise<string | null> {
+    const problem = validate?.(values);
+    if (problem) return problem;
     const isNew = editing === "new";
     const query = isNew
       ? db()

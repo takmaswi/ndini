@@ -14,6 +14,8 @@ export function LeaveDialog({ circleId, pinHash, onCancel }: { circleId: string;
 
   function leave() {
     setCompanionLocked(false);
+    // A full page load leaves the static offline shell and fetches the signed in workspace.
+    // eslint-disable-next-line @next/next/no-location-assign-relative-destination
     window.location.href = `/c/${circleId}/dashboard`;
   }
 
