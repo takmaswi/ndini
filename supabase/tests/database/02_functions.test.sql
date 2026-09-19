@@ -2,7 +2,7 @@
 begin;
 create extension if not exists pgtap with schema extensions;
 
-select plan(35);
+select plan(41);
 
 create schema tests;
 grant usage on schema tests to authenticated, anon;
@@ -134,6 +134,18 @@ select tests.act_as('44444444-4444-4444-4444-444444444443');
 insert into tests.vars values ('friend', public.create_circle('friend', '{"full_name":"Sekuru Test"}'::jsonb, '{"relationship":"Neighbour"}'::jsonb, null)::text);
 select is((select role::text || ':' || can_manage::text from public.circle_members where circle_id = (select value::uuid from tests.vars where name = 'friend')), 'friend:true', 'Friend who starts a profile can manage it');
 reset role;
+
+-- AI usage and the weekly notice are for the service role only.
+select tests.act_as('44444444-4444-4444-4444-444444444441');
+select throws_ok($$ select public.record_ai_usage((select value::uuid from tests.vars where name = 'circle'), 10, 1) $$,
+  '42501', null, 'Members cannot add AI spend');
+select throws_ok($$ select public.notify_weekly_update((select value::uuid from tests.vars where name = 'circle')) $$,
+  '42501', null, 'Members cannot send the weekly notice');
+reset role;
+select is(public.record_ai_usage((select value::uuid from tests.vars where name = 'circle'), 100, 0.25), 0.25::numeric, 'First AI request starts the monthly total');
+select is(public.record_ai_usage((select value::uuid from tests.vars where name = 'circle'), 50, 0.5), 0.75::numeric, 'Later requests add to the monthly total');
+select is((select requests from public.ai_usage where circle_id = (select value::uuid from tests.vars where name = 'circle')), 2, 'Requests are counted');
+select ok(public.notify_weekly_update((select value::uuid from tests.vars where name = 'circle')) >= 1, 'Weekly notice reaches members who can see health details');
 
 -- Delete circle.
 select tests.act_as('44444444-4444-4444-4444-444444444441');
