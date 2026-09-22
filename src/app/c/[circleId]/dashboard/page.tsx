@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { AlertTriangle, CalendarDays, Inbox, NotebookPen, Pill, UserRound } from "lucide-react";
-import { Card, EmptyState, LinkButton, Notice, PageHeader, Spinner } from "@/components/ui";
+import { Button, Card, EmptyState, LinkButton, Notice, PageHeader, Spinner } from "@/components/ui";
 import { DoseBadge } from "@/components/workspace/dose-badge";
 import { useCircle } from "@/lib/circle/context";
 import { getSupabase } from "@/lib/supabase/client";
@@ -12,13 +12,20 @@ import { addDays, formatDateTime, formatDayMonth, startOfDay } from "@/lib/time"
 import { setupProgress, setupSectionsFor } from "@/lib/permissions";
 import { notificationText } from "@/lib/notifications";
 import { t, tDynamic } from "@/i18n";
+import { isPreviewCircle } from "@/lib/preview";
 
 type Duty = { source: string; name?: string | null; phone?: string | null };
 
 export default function DashboardPage() {
   const { circle, can, member, flags, userId } = useCircle();
   const base = `/c/${circle.id}`;
-  const { data, loading } = useLoad(async () => {
+  const { data, error, loading, reload } = useLoad(async () => {
+    if (isPreviewCircle(circle.id)) {
+      const response = await fetch("/api/preview/dashboard", { cache: "no-store" });
+      if (!response.ok) throw new Error("Convex preview is unavailable");
+      const preview = await response.json() as { diary: Array<{ id: string; entry_date: string; kind: string; score: number; note: string }> };
+      return { duty: null as Duty | null, appt: null, doses: [], diary: preview.diary, pending: 0, alerts: [] };
+    }
     const sb = getSupabase();
     const today = startOfDay(new Date());
     const [duty, appt, meds, logs, diary, pending, alerts] = await Promise.all([
@@ -65,7 +72,14 @@ export default function DashboardPage() {
           </Link>
         </Notice>
       ) : null}
-      {loading || !data ? (
+      {loading ? (
+        <Spinner />
+      ) : error ? (
+        <Notice tone="danger">
+          <p className="mb-3">{t("app.somethingWrong")}</p>
+          <Button variant="secondary" onClick={() => void reload()}>{t("app.tryAgain")}</Button>
+        </Notice>
+      ) : !data ? (
         <Spinner />
       ) : (
         <div className="grid gap-4 lg:grid-cols-2">

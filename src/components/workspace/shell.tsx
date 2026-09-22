@@ -34,6 +34,7 @@ import {
 import { useCircle } from "@/lib/circle/context";
 import { visibleNav, type NavKey } from "@/lib/permissions";
 import { getSupabase } from "@/lib/supabase/client";
+import { isPreviewCircle } from "@/lib/preview";
 import { Logo } from "@/components/logo";
 import { cx } from "@/components/ui";
 import { t, tDynamic, type TKey } from "@/i18n";
@@ -133,7 +134,8 @@ export function WorkspaceShell({ children }: { children: ReactNode }) {
   const router = useRouter();
   const [open, setOpen] = useState(false);
   const base = `/c/${circle.id}`;
-  const items = visibleNav(member, flags);
+  const isPreview = isPreviewCircle(circle.id);
+  const items: NavKey[] = isPreview ? ["dashboard"] : visibleNav(member, flags);
   const roleLabel = tDynamic(`roles.${member.role}`);
 
   async function signOut() {
@@ -191,7 +193,7 @@ export function WorkspaceShell({ children }: { children: ReactNode }) {
             {personName || circle.name}
           </span>
           <div className="ml-auto flex items-center gap-1">
-            {flags.companion !== false ? (
+            {!isPreview && flags.companion !== false ? (
               <Link
                 href={`/companion?circle=${circle.id}`}
                 className="inline-flex min-h-10 items-center gap-2 rounded-lg bg-primary px-3 text-sm font-semibold text-primary-ink hover:bg-primary-hover"
@@ -200,12 +202,12 @@ export function WorkspaceShell({ children }: { children: ReactNode }) {
                 <span className="hidden md:inline">{t("nav.openCompanion")}</span>
               </Link>
             ) : null}
-            <NotificationsLink />
+            {!isPreview ? <NotificationsLink /> : null}
             <ThemeToggle />
-            <button type="button" onClick={signOut} className="inline-flex min-h-10 items-center gap-2 rounded-lg px-3 text-sm font-semibold hover:bg-surface-2">
+            {!isPreview ? <button type="button" onClick={signOut} className="inline-flex min-h-10 items-center gap-2 rounded-lg px-3 text-sm font-semibold hover:bg-surface-2">
               <LogOut aria-hidden className="size-5" />
               <span className="hidden sm:inline">{t("app.signOut")}</span>
-            </button>
+            </button> : null}
           </div>
         </div>
       </header>
@@ -237,6 +239,7 @@ export function WorkspaceShell({ children }: { children: ReactNode }) {
           {nav}
         </aside>
         <main id="main" className="min-w-0 flex-1 py-6">
+          {isPreview ? <p className="mb-5 rounded-xl border border-line bg-surface p-4 text-muted">{t("preview.notice")}</p> : null}
           {children}
         </main>
       </div>

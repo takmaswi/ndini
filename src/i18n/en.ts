@@ -31,6 +31,7 @@ export const en = {
     optional: "optional",
     required: "Please fill this in",
     somethingWrong: "Something went wrong. Please try again.",
+    tryAgain: "Try again",
     notAllowed: "You do not have access to this.",
     moduleOff: "This part of Ndini is switched off for this circle. A Lead can switch it on in Settings.",
     empty: "Nothing here yet.",
@@ -84,6 +85,11 @@ export const en = {
     point1: "Large, clear screens with photos, voices and music from family.",
     point2: "One shared place for the diary, medicines, visits and the carer rota.",
     point3: "Works offline on a tablet once set up.",
+  },
+
+  preview: {
+    open: "Explore without signing in",
+    notice: "Preview with invented data. Editing is not available yet.",
   },
 
   auth: {

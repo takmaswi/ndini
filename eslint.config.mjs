@@ -11,6 +11,7 @@ const config = [
       "public/sw.js",
       "public/swe-worker*",
       "supabase/functions/**",
+      "convex/_generated/**",
       "playwright-report/**",
       "test-results/**",
       "next-env.d.ts",

@@ -4,9 +4,10 @@ import { HeartHandshake, Music, Tablet } from "lucide-react";
 import { Logo } from "@/components/logo";
 import { t } from "@/i18n";
 import { getUser } from "@/lib/supabase/server";
+import { previewEnabled } from "@/lib/preview";
 
 export default async function LandingPage() {
-  const { user } = await getUser();
+  const { user } = previewEnabled ? { user: null } : await getUser();
   if (user) redirect("/home");
 
   const points = [
@@ -34,12 +35,12 @@ export default async function LandingPage() {
         ))}
       </ul>
       <div className="flex flex-wrap gap-3">
-        <Link href="/start" className="inline-flex min-h-14 items-center rounded-xl bg-primary px-7 text-lg font-semibold text-primary-ink hover:bg-primary-hover">
-          {t("landing.start")}
+        <Link href={previewEnabled ? "/home" : "/start"} className="inline-flex min-h-14 items-center rounded-xl bg-primary px-7 text-lg font-semibold text-primary-ink hover:bg-primary-hover">
+          {previewEnabled ? t("preview.open") : t("landing.start")}
         </Link>
-        <Link href="/login" className="inline-flex min-h-14 items-center rounded-xl border border-line bg-surface px-7 text-lg font-semibold hover:bg-surface-2">
+        {!previewEnabled ? <Link href="/login" className="inline-flex min-h-14 items-center rounded-xl border border-line bg-surface px-7 text-lg font-semibold hover:bg-surface-2">
           {t("landing.signIn")}
-        </Link>
+        </Link> : null}
       </div>
     </main>
   );

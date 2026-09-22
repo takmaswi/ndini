@@ -1,7 +1,10 @@
 import "server-only";
 import { notFound, redirect } from "next/navigation";
+import { fetchQuery } from "convex/nextjs";
+import { api } from "@convex/_generated/api";
 import { getUser } from "@/lib/supabase/server";
-import type { Flags, Membership, Module, Role } from "@/lib/permissions";
+import { SETUP_SECTIONS, type Flags, type Membership, type Module, type Role } from "@/lib/permissions";
+import { isPreviewCircle } from "@/lib/preview";
 
 export type CircleInfo = {
   id: string;
@@ -28,6 +31,25 @@ export type CircleContextValue = {
 };
 
 export async function loadCircle(circleId: string): Promise<CircleContextValue> {
+  if (isPreviewCircle(circleId)) {
+    const demo = await fetchQuery(api.demo.get, {});
+    if (!demo) notFound();
+    return {
+      userId: "preview",
+      circle: {
+        id: circleId,
+        name: demo.name,
+        timezone: demo.timezone,
+        setup_path: demo.setupPath,
+        setup_progress: Object.fromEntries(SETUP_SECTIONS.map((section) => [section, "done"])),
+        ai_cap_usd: null,
+      },
+      member: { id: "preview", role: "lead", health_access: true, can_manage: true, display_name: "Demo carer" },
+      person: { id: "preview", full_name: demo.personName, preferred_name: demo.preferredName },
+      flags: { companion: false, memory_inbox: false, medicines: false },
+      hasLead: true,
+    };
+  }
   const { supabase, user } = await getUser();
   if (!user) redirect(`/login?next=/c/${circleId}/dashboard`);
   if (!/^[0-9a-f-]{36}$/i.test(circleId)) notFound();

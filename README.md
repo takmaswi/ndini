@@ -14,6 +14,24 @@ Next.js 16 (App Router, TypeScript strict, Tailwind v4), Serwist, Dexie, Supabas
 
 ## Run locally
 
+### Convex preview without signup
+
+The current local preview reads an invented circle and diary entry from the Ndini project in Mhofu's Convex team. It does not need Docker or a sign in. The preview is read only and currently covers the circle list and dashboard. Other modules still use Supabase while they are migrated.
+
+With the selected Convex development deployment in `.env.local`, set `NEXT_PUBLIC_NDINI_PREVIEW=true`, then run:
+
+```powershell
+npx convex dev --once
+npx convex run demo:seed
+npx next dev -p 3100
+```
+
+Open `http://localhost:3100`. The sign in route opens the preview automatically. Do not use real personal or care information in this preview. The migration status and remaining work are in `docs/CONVEX_MIGRATION.md`.
+
+Run `npm run test:preview` to check this mode without the local database. The browser test suite selects the Convex preview tests when `NEXT_PUBLIC_NDINI_PREVIEW=true`.
+
+### Legacy Supabase development stack
+
 Docker Desktop must be running.
 
 ```powershell

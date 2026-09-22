@@ -1,11 +1,14 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { redirect } from "next/navigation";
+import { fetchQuery } from "convex/nextjs";
 import { Home, LayoutDashboard, Plus, UserPlus } from "lucide-react";
+import { api } from "@convex/_generated/api";
 import { Logo } from "@/components/logo";
 import { SignOutButton } from "@/components/sign-out";
 import { getUser } from "@/lib/supabase/server";
-import { setupProgress, setupSectionsFor, type Role } from "@/lib/permissions";
+import { SETUP_SECTIONS, setupProgress, setupSectionsFor, type Role } from "@/lib/permissions";
+import { PREVIEW_CIRCLE_ID, previewEnabled } from "@/lib/preview";
 import { t, tDynamic } from "@/i18n";
 
 export const metadata: Metadata = { title: "Home" };
@@ -18,15 +21,30 @@ type Row = {
 };
 
 export default async function HomePage() {
-  const { supabase, user } = await getUser();
-  if (!user) redirect("/login?next=/home");
-
-  const { data } = await supabase
-    .from("circle_members")
-    .select("role, health_access, can_manage, circles(id, name, setup_progress, persons(full_name, preferred_name))")
-    .eq("user_id", user.id)
-    .order("created_at");
-  const rows = (data ?? []) as unknown as Row[];
+  let rows: Row[];
+  if (previewEnabled) {
+    const demo = await fetchQuery(api.demo.get, {});
+    rows = demo ? [{
+      role: "lead",
+      health_access: true,
+      can_manage: true,
+      circles: {
+        id: PREVIEW_CIRCLE_ID,
+        name: demo.name,
+        setup_progress: Object.fromEntries(SETUP_SECTIONS.map((section) => [section, "done"])),
+        persons: { full_name: demo.personName, preferred_name: demo.preferredName },
+      },
+    }] : [];
+  } else {
+    const { supabase, user } = await getUser();
+    if (!user) redirect("/login?next=/home");
+    const { data } = await supabase
+      .from("circle_members")
+      .select("role, health_access, can_manage, circles(id, name, setup_progress, persons(full_name, preferred_name))")
+      .eq("user_id", user.id)
+      .order("created_at");
+    rows = (data ?? []) as unknown as Row[];
+  }
 
   return (
     <main className="mx-auto max-w-4xl px-5 py-8">
@@ -35,9 +53,10 @@ export default async function HomePage() {
           <Logo className="size-11" />
           <h1 className="text-3xl font-bold">{t("home.title")}</h1>
         </div>
-        <SignOutButton />
+        {!previewEnabled ? <SignOutButton /> : null}
       </header>
       <p className="mb-6 text-muted">{t("home.intro")}</p>
+      {previewEnabled ? <p className="mb-6 rounded-xl border border-line bg-surface p-4 text-muted">{t("preview.notice")}</p> : null}
 
       {rows.length === 0 ? <p className="mb-6 rounded-xl border border-dashed border-line p-5">{t("home.none")}</p> : null}
 
@@ -55,13 +74,13 @@ export default async function HomePage() {
                 <p className="text-muted">{t("home.role", { role: tDynamic(`roles.${row.role}`) })}</p>
               </div>
               <div className="flex flex-wrap gap-2">
-                <Link
+                {!previewEnabled ? <Link
                   href={`/companion?circle=${c.id}`}
                   className="inline-flex min-h-12 items-center gap-2 rounded-xl bg-primary px-4 font-semibold text-primary-ink hover:bg-primary-hover"
                 >
                   <Home aria-hidden className="size-5" />
                   {t("home.openCompanion")}
-                </Link>
+                </Link> : null}
                 <Link
                   href={`/c/${c.id}/dashboard`}
                   className="inline-flex min-h-12 items-center gap-2 rounded-xl border border-line px-4 font-semibold hover:bg-surface-2"
@@ -80,7 +99,7 @@ export default async function HomePage() {
         })}
       </ul>
 
-      <div className="mt-8 flex flex-wrap gap-3">
+      {!previewEnabled ? <div className="mt-8 flex flex-wrap gap-3">
         <Link href="/start" className="inline-flex min-h-12 items-center gap-2 rounded-xl border border-line bg-surface px-4 font-semibold hover:bg-surface-2">
           <Plus aria-hidden className="size-5" />
           {t("home.newCircle")}
@@ -89,7 +108,7 @@ export default async function HomePage() {
           <UserPlus aria-hidden className="size-5" />
           {t("home.join")}
         </Link>
-      </div>
+      </div> : null}
     </main>
   );
 }
