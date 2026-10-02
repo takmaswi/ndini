@@ -78,3 +78,12 @@ scripts                 env setup, demo seed, icons, VAPID keys, i18n sync, guid
 - Every table has RLS. Add a pgTAP test for any new table or policy.
 - Keep the OpenRouter key server side. Only the `ai` Edge Function reads it.
 - Each module sits behind a per circle feature flag (`feature_flags`), checked with `Gate` in the UI and by RLS or the functions on the server.
+
+## Public preview with tester accounts
+
+The public preview (`NEXT_PUBLIC_NDINI_PREVIEW=true`) offers two ways in:
+
+1. **Guided tour** at `/demo`: a six step walk through a sample family (David, Tendai and Sarah). Changes stay in the browser tab.
+2. **Tester accounts** at `/signup` and `/signin`: email and password accounts stored in Convex (`convex/password.ts`, `convex/accounts.ts`, `convex/circle.ts`). Each tester gets a private circle seeded with sample entries, a family workspace at `/app` and a Companion at `/app/companion`. Passwords are stored as scrypt hashes; sessions are random tokens kept in the browser.
+
+Deploy: `npx convex deploy` (prints the production URL), then set `NEXT_PUBLIC_CONVEX_URL` and `NEXT_PUBLIC_NDINI_PREVIEW=true` on the Vercel project and redeploy. The full Supabase app is unchanged and still runs when the preview flag is off.

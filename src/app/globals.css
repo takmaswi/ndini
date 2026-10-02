@@ -197,3 +197,12 @@ body {
     display: none !important;
   }
 }
+
+/* Ndini brand lockup */
+.ndini-brand { display: inline-flex; align-items: center; gap: .45em; color: #642b38; line-height: 1; }
+.ndini-brand-mark { width: 1.15em; height: 1.15em; flex-shrink: 0; }
+.ndini-brand-word { font-family: var(--font-editorial), Georgia, serif; font-weight: 600; letter-spacing: -.04em; }
+.ndini-brand-sm { font-size: 24px; }
+.ndini-brand-md { font-size: 32px; }
+.ndini-brand-lg { font-size: 40px; }
+.ndini-brand-inverse { color: #fffcf6; }

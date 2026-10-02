@@ -1,7 +1,8 @@
 import type { Metadata, Viewport } from "next";
-import { Atkinson_Hyperlegible } from "next/font/google";
+import { Atkinson_Hyperlegible, Source_Serif_4, Source_Sans_3 } from "next/font/google";
 import "./globals.css";
 import { t } from "@/i18n";
+import { previewEnabled } from "@/lib/preview";
 
 const atkinson = Atkinson_Hyperlegible({
   weight: ["400", "700"],
@@ -9,6 +10,8 @@ const atkinson = Atkinson_Hyperlegible({
   variable: "--font-atkinson",
   display: "swap",
 });
+const editorial = Source_Serif_4({subsets:["latin"],variable:"--font-editorial",display:"swap"});
+const ui = Source_Sans_3({subsets:["latin"],variable:"--font-ui",display:"swap"});
 
 export const metadata: Metadata = {
   title: { default: t("app.name"), template: `%s | ${t("app.name")}` },
@@ -18,15 +21,15 @@ export const metadata: Metadata = {
   formatDetection: { telephone: false },
   icons: {
     icon: [
-      { url: "/icons/icon-192.png", sizes: "192x192", type: "image/png" },
-      { url: "/icons/icon.svg", type: "image/svg+xml" },
+      { url: previewEnabled ? "/icons/demo-icon-192.png" : "/icons/icon-192.png", sizes: "192x192", type: "image/png" },
+      { url: previewEnabled ? "/icons/demo-icon.svg" : "/icons/icon.svg", type: "image/svg+xml" },
     ],
-    apple: [{ url: "/icons/apple-touch-icon.png", sizes: "180x180" }],
+    apple: [{ url: previewEnabled ? "/icons/demo-apple-touch-icon.png" : "/icons/apple-touch-icon.png", sizes: "180x180" }],
   },
 };
 
 export const viewport: Viewport = {
-  themeColor: [
+  themeColor: previewEnabled ? "#642b38" : [
     { media: "(prefers-color-scheme: light)", color: "#0e5b58" },
     { media: "(prefers-color-scheme: dark)", color: "#0e1719" },
   ],
@@ -39,7 +42,7 @@ const themeScript = `try{var m=localStorage.getItem('ndini.theme');if(m==='dark'
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={atkinson.variable} suppressHydrationWarning>
+    <html lang="en" className={`${atkinson.variable} ${editorial.variable} ${ui.variable}`} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
       </head>

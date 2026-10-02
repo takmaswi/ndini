@@ -9,7 +9,7 @@ const withSerwist = withSerwistInit({
   swDest: "public/sw.js",
   cacheOnNavigation: true,
   reloadOnOnline: false,
-  disable: process.env.NODE_ENV === "development",
+  disable: process.env.NODE_ENV === "development" || process.env.NEXT_PUBLIC_NDINI_PREVIEW === "true",
   additionalPrecacheEntries: [
     { url: "/~offline", revision },
     { url: "/companion", revision },
@@ -18,6 +18,9 @@ const withSerwist = withSerwistInit({
 });
 
 const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL ?? "http://127.0.0.1:55321";
+// Preview accounts talk to Convex over HTTPS and a WebSocket.
+const convexUrl = process.env.NEXT_PUBLIC_CONVEX_URL ?? "";
+const convexSources = convexUrl ? ` ${convexUrl} ${convexUrl.replace(/^http/, "ws")}` : "";
 
 const securityHeaders = [
   { key: "X-Content-Type-Options", value: "nosniff" },
@@ -33,7 +36,7 @@ const securityHeaders = [
       `img-src 'self' data: blob: ${supabaseUrl}`,
       `media-src 'self' data: blob: ${supabaseUrl}`,
       "font-src 'self' data:",
-      `connect-src 'self' ${supabaseUrl} ${supabaseUrl.replace(/^http/, "ws")}`,
+      `connect-src 'self' ${supabaseUrl} ${supabaseUrl.replace(/^http/, "ws")}${convexSources}`,
       "worker-src 'self' blob:",
       "frame-ancestors 'none'",
       "object-src 'none'",

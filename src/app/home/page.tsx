@@ -21,6 +21,7 @@ type Row = {
 };
 
 export default async function HomePage() {
+  if (previewEnabled) redirect("/demo");
   let rows: Row[];
   if (previewEnabled) {
     const demo = await fetchQuery(api.demo.get, {});

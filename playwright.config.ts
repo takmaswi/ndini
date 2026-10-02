@@ -13,7 +13,7 @@ export default defineConfig({
   testDir: "tests",
   // Set E2E_SCRATCH=1 to also run local screenshot scripts in tests/scratch.
   testMatch: preview
-    ? ["e2e/convex-preview.spec.ts"]
+    ? ["e2e/family-demo.spec.ts", "e2e/companion-demo.spec.ts", "e2e/linen-demo.spec.ts"]
     : process.env.E2E_SCRATCH
       ? ["e2e/**/*.spec.ts", "scratch/**/*.spec.ts"]
       : ["e2e/**/*.spec.ts"],

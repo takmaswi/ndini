@@ -1,0 +1,118 @@
+/* Sign in, sign up and the signed in workspace. Builds on the linen tokens in demo.css and family.css. */
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
+
+.auth-page { min-height: 100dvh; display: flex; flex-direction: column; align-items: center; padding: 0 16px 40px; }
+.auth-top { width: 100%; max-width: 1100px; display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 84px; }
+.auth-back { display: inline-flex; align-items: center; gap: 8px; min-height: 48px; color: var(--primary); font-weight: 600; font-size: 15px; }
+.auth-back:hover { text-decoration: underline; text-underline-offset: 4px; }
+.auth-card { width: 100%; max-width: 520px; background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 40px 40px 32px; margin-top: 12px; box-shadow: 0 12px 30px #36251b0a; }
+.auth-card h1 { font: 500 38px/1.12 var(--font-editorial), Georgia, serif; letter-spacing: -1.2px; color: var(--primary); margin: 0 0 12px; }
+.auth-intro { color: var(--muted); margin: 0 0 28px; }
+.auth-form { display: flex; flex-direction: column; gap: 20px; }
+.auth-field label, .auth-roles legend { display: block; font-weight: 600; margin-bottom: 8px; }
+.auth-field input, .account-field input, .account-field textarea { width: 100%; min-height: 50px; border: 1px solid var(--border, #dfd6ca); border-radius: 6px; padding: 12px 14px; background: #fff; color: var(--ink, #302d2b); font-size: 16px; }
+.auth-field input:focus-visible, .account-field input:focus-visible, .account-field textarea:focus-visible { outline: 3px solid var(--primary, #642b38); outline-offset: 2px; border-color: var(--primary, #642b38); }
+.auth-hint { font-size: 13px; color: var(--muted); margin: 6px 0 0; }
+.auth-password { position: relative; }
+.auth-password input { padding-right: 56px; }
+.auth-password button { position: absolute; right: 2px; top: 2px; bottom: 2px; width: 50px; border: 0; background: transparent; color: var(--muted); display: grid; place-items: center; border-radius: 6px; cursor: pointer; }
+.auth-password button:hover { color: var(--primary); }
+.auth-roles { border: 0; padding: 0; margin: 0; }
+.auth-roles > div { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.auth-role { display: flex; align-items: center; gap: 10px; min-height: 52px; padding: 10px 14px; border: 1px solid var(--border); border-radius: 8px; cursor: pointer; background: #fff; font-size: 15px; }
+.auth-role:has(input:checked) { border-color: var(--primary); background: var(--primary-soft); color: var(--primary); font-weight: 600; }
+.auth-role input { accent-color: var(--primary); width: 18px; height: 18px; margin: 0; flex-shrink: 0; }
+.auth-role:has(input:focus-visible) { outline: 3px solid var(--primary); outline-offset: 2px; }
+.auth-error, .account-error { margin: 0; padding: 12px 14px; border-radius: 6px; background: #f8e5e5; color: #7a1f2b; font-size: 15px; border: 1px solid #e4b9be; }
+.auth-submit { width: 100%; margin-top: 4px; min-height: 52px; font-size: 16px; }
+.auth-submit:disabled { opacity: .7; cursor: progress; }
+.auth-small { font-size: 13px; color: var(--muted); margin: 18px 0 0; }
+.auth-switch { margin-top: 24px; padding-top: 20px; border-top: 1px solid var(--border); display: flex; flex-direction: column; gap: 6px; }
+.auth-switch p { margin: 0; }
+.auth-switch a { color: var(--primary); font-weight: 600; text-decoration: underline; text-underline-offset: 4px; display: inline-block; padding: 6px 0; }
+.auth-preview { max-width: 520px; text-align: center; font-size: 13px; color: var(--muted); margin-top: 20px; }
+
+.account-loading { min-height: 100dvh; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 16px; color: var(--muted); }
+
+.account-topbar .family-notice-line > p span { font-size: 13px; }
+.account-topbar-actions { display: flex; align-items: center; gap: 18px; }
+.account-brand { font-size: inherit !important; margin-bottom: 36px !important; letter-spacing: normal !important; }
+.account-brand .ndini-brand-word { letter-spacing: -.04em; }
+
+.account-avatar { display: inline-grid; place-items: center; width: 48px; height: 48px; border-radius: 50%; background: var(--family-rose, #eedfe0); color: var(--family-accent, #642b38); font-family: var(--font-ui), sans-serif; font-weight: 700; font-size: 17px; flex-shrink: 0; }
+.account-avatar-large { width: 72px; height: 72px; font-size: 26px; }
+.account-avatar-hero { width: 112px; height: 112px; font-size: 40px; font-family: var(--font-atkinson), sans-serif; }
+.account-avatar-companion { width: 88px; height: 88px; font-size: 32px; font-family: var(--font-atkinson), sans-serif; }
+
+.account-guide { border: 1px solid var(--family-line); background: var(--family-linen); border-radius: 10px; padding: 24px 28px; margin-bottom: 8px; }
+.account-guide-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
+.account-guide-head h2 { font-size: 26px !important; }
+.account-guide-head span { font-size: 13px; color: var(--family-accent); font-weight: 600; }
+.account-guide > p { color: var(--family-muted); font-size: 14px; margin: 6px 0 14px !important; }
+.account-guide ol { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 4px 24px; }
+.account-guide li { display: flex; align-items: center; gap: 10px; color: var(--family-accent); }
+.account-guide li a { min-height: 44px; display: inline-flex; align-items: center; font-size: 15px; font-weight: 600; text-decoration: underline; text-underline-offset: 4px; }
+.account-guide li.is-done a { color: var(--family-muted); text-decoration: line-through; font-weight: 400; }
+
+.account-tag { display: inline-block; vertical-align: middle; font-family: var(--font-ui), sans-serif; font-size: 11px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--family-muted); background: var(--family-linen); border: 1px solid var(--family-line); border-radius: 4px; padding: 2px 6px; margin-left: 6px; }
+.account-row-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 10px 16px; margin-top: 14px; }
+.account-row-actions .family-state { margin: 0 !important; }
+.account-small-button { min-height: 44px !important; padding: 8px 14px !important; font-size: 13px !important; margin: 0 !important; }
+.account-link-button { border: 0; background: transparent; color: var(--family-accent, #642b38); font-size: 13px; font-weight: 600; text-decoration: underline; text-underline-offset: 4px; min-height: 44px; padding: 0 4px; cursor: pointer; display: inline-flex; align-items: center; }
+.account-icon-button { border: 0; background: transparent; color: var(--family-muted); width: 44px; height: 44px; display: inline-grid; place-items: center; border-radius: 6px; }
+.account-icon-button:hover { color: #7a1f2b; background: #f8e5e5; }
+.account-confirm { display: inline-flex; align-items: center; gap: 10px; flex-wrap: wrap; font-size: 13px; }
+.account-empty { color: var(--family-muted); font-size: 15px; padding: 14px 0; }
+.account-muted { color: var(--family-muted); font-size: 14px; }
+.account-add { margin-top: 18px; }
+.account-form { max-width: 620px; margin-top: 34px; padding-top: 26px; border-top: 1px solid var(--family-line); display: flex; flex-direction: column; align-items: flex-start; gap: 16px; }
+.account-form h3 { font-size: 24px; }
+.account-form .family-button { margin-top: 2px; }
+.account-inline-form { flex-direction: row; flex-wrap: wrap; align-items: flex-end; }
+.account-field { display: flex; flex-direction: column; gap: 7px; width: 100%; }
+.account-inline-form .account-field { width: auto; }
+.account-inline-form .account-field-wide { flex: 1 1 260px; }
+.account-field label { font-weight: 600; font-size: 15px; }
+.account-field textarea { resize: vertical; line-height: 1.6; }
+.account-optional { font-weight: 400; color: var(--family-muted); }
+.account-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 18px; margin-top: 26px; }
+.account-card { border: 1px solid var(--family-line); border-radius: 10px; padding: 22px; background: #fff; }
+.account-card h3 { margin: 10px 0 8px !important; }
+.account-card > p.family-note-text { color: var(--family-muted); font-size: 15px; }
+.account-card .family-text-link { margin: 0; }
+.account-waiting { font-size: 13px; color: var(--family-muted); font-weight: 600; }
+.account-people { list-style: none; padding: 0; margin: 10px 0 0; max-width: 760px; }
+.account-people li { display: flex; align-items: center; gap: 18px; padding: 18px 0; border-bottom: 1px solid var(--family-line); }
+.account-people li > div { flex: 1; min-width: 0; }
+.account-people h3 { font-size: 24px; }
+.account-people p { color: var(--family-muted); font-size: 14px; }
+.account-entry-meta { display: inline-flex; align-items: center; gap: 4px; }
+.account-entry-title { font-family: var(--font-editorial), Georgia, serif; font-weight: 400; font-size: 20px; margin: 10px 0 0; }
+
+.account-companion-exit { margin-left: 12px; min-height: 56px; display: inline-flex; align-items: center; padding: 0 16px; border: 2px solid var(--companion-line); border-radius: 10px; color: var(--companion-oxblood); font-size: 1rem; font-weight: 700; text-decoration: none; white-space: nowrap; background: var(--companion-paper); }
+.account-companion-exit:hover { border-color: var(--companion-oxblood); }
+.companion-brand .ndini-brand { font-size: 2.1rem; }
+.account-companion-people { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 20px; }
+.account-companion-people li { display: flex; align-items: center; gap: 20px; padding: 22px; border: 2px solid var(--companion-line); border-radius: 14px; background: var(--companion-paper); }
+.account-companion-people strong { display: block; font-size: 1.75rem; line-height: 1.2; }
+.account-companion-people small { display: block; font-size: 1.125rem; margin-top: 6px; }
+.account-companion-memories { display: grid; gap: 20px; max-width: 760px; }
+.account-companion-memories article { padding: 28px; border: 2px solid var(--companion-line); border-radius: 14px; background: var(--companion-paper); }
+.account-companion-memories p { margin: 0; }
+
+@media (max-width: 720px) {
+  .auth-card { padding: 28px 20px 24px; }
+  .auth-card h1 { font-size: 32px; }
+  .auth-roles > div { grid-template-columns: 1fr; }
+  .account-guide { padding: 20px 18px; }
+  .account-guide ol { grid-template-columns: 1fr; }
+  .account-topbar .family-notice-line { align-items: center; }
+  .account-topbar .family-notice-line > p { padding: 6px 0; }
+  .account-brand { margin-bottom: 14px !important; }
+  .account-avatar-large { width: 56px; height: 56px; font-size: 20px; }
+  .account-companion-exit { margin-left: auto; min-height: 48px; padding: 0 12px; font-size: .9rem; }
+  .account-cards { grid-template-columns: 1fr; }
+}
+@media (max-width: 480px) {
+  .auth-top .ndini-brand { font-size: 22px; }
+}

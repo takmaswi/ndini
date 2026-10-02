@@ -1,0 +1,51 @@
+.tour-banner { background: #642b38; color: #fffcf6; font-family: var(--font-ui), sans-serif; }
+.tour-banner-line { display: flex; align-items: center; gap: 20px; max-width: 1580px; margin: auto; min-height: 60px; padding: 8px 32px; }
+.tour-banner-brand .ndini-brand { color: #fffcf6; font-size: 22px; }
+.tour-banner-line > p { display: flex; align-items: center; gap: 8px; flex: 1; font-size: 13px; margin: 0; color: #f3e6e7; }
+.tour-banner-line > p strong { color: #fffcf6; white-space: nowrap; }
+.tour-banner-actions { display: flex; align-items: center; gap: 14px; }
+.tour-link { color: #fffcf6 !important; font-weight: 600; font-size: 14px; min-height: 44px; display: inline-flex; align-items: center; padding: 0 6px; text-decoration: underline; text-underline-offset: 4px; }
+.tour-cta { background: #fffcf6; color: #642b38 !important; font-weight: 700; font-size: 14px; min-height: 44px; display: inline-flex; align-items: center; padding: 0 16px; border-radius: 6px; white-space: nowrap; }
+.tour-cta:hover { background: #eedfe0; }
+.tour-banner a:focus-visible { outline: 3px solid #fffcf6 !important; outline-offset: 3px; }
+
+.tour-step { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 18px 32px; align-items: end; background: #fff; border: 2px solid #642b38; border-radius: 12px; padding: 22px 26px 30px; margin-bottom: 34px; font-family: var(--font-ui), sans-serif; color: #302d2b; }
+.tour-step-count { font-size: 12px; letter-spacing: .1em; text-transform: uppercase; font-weight: 700; color: #642b38; margin: 0 0 6px !important; }
+.tour-step h2 { font-family: var(--font-editorial), Georgia, serif; font-weight: 500; font-size: 28px !important; line-height: 1.2; color: #642b38; margin: 0 0 8px !important; }
+.tour-step-copy > p:not(.tour-step-count) { font-size: 16px; line-height: 1.55; max-width: 64ch; margin: 0; color: #4a4542; }
+.tour-step-done { margin-top: 10px !important; }
+.tour-step-actions { display: flex; gap: 10px; flex-wrap: wrap; justify-content: flex-end; }
+.tour-primary, .tour-secondary { display: inline-flex; align-items: center; gap: 8px; min-height: 48px; padding: 10px 18px; border-radius: 6px; font-weight: 600; font-size: 15px; border: 1px solid #642b38; }
+.tour-primary { background: #642b38; color: #fffcf6 !important; }
+.tour-primary:hover { background: #4d202b; }
+.tour-secondary { background: transparent; color: #642b38 !important; border-color: #dfd6ca; }
+.tour-secondary:hover { border-color: #642b38; background: #eedfe0; }
+.tour-step a:focus-visible { outline: 3px solid #642b38; outline-offset: 3px; }
+.tour-dots { position: absolute; left: 26px; bottom: 12px; display: flex; gap: 6px; list-style: none; margin: 0; padding: 0; }
+.tour-dots li { width: 22px; height: 4px; border-radius: 2px; background: #dfd6ca; }
+.tour-dots li.is-past { background: #c9a8ae; }
+.tour-dots li.is-current { background: #642b38; }
+.tour-step-companion { max-width: 1024px; margin: 24px auto 0; }
+
+@media (max-width: 900px) {
+  .tour-banner-line > p span { display: none; }
+  .tour-step { grid-template-columns: 1fr; }
+  .tour-step-actions { justify-content: flex-start; }
+}
+@media (max-width: 600px) {
+  .tour-banner-line { padding: 8px 16px; gap: 10px; flex-wrap: wrap; }
+  .tour-banner-line { flex-wrap: nowrap; }
+  .tour-banner-line > p { display: none; }
+  .tour-banner-actions { margin-left: auto; gap: 6px; }
+  .tour-cta { padding: 0 12px; font-size: 13px; }
+  .tour-step { padding: 18px 18px 28px; }
+  .tour-step h2 { font-size: 24px !important; }
+  .tour-primary, .tour-secondary { flex: 1 1 auto; justify-content: center; }
+  .tour-dots { left: 18px; }
+}
+@media (max-width: 360px) {
+  .tour-cta { font-size: 12px; padding: 0 10px; }
+}
+.tour-short { display: none; }
+@media (max-width: 600px) { .tour-long { display: none; } .tour-short { display: inline; } }
+@media (max-width: 380px) { .tour-banner-brand .ndini-brand-word { display: none; } }

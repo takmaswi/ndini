@@ -6,8 +6,8 @@ export async function proxy(request: NextRequest) {
 }
 
 export const config = {
-  // Skip static files, the service worker, the Companion shell (works offline) and public emergency pages.
+  // Include care endpoints so the synthetic deployment can block them before execution.
   matcher: [
-    "/((?!_next/static|_next/image|favicon.ico|sw.js|swe-worker|icons/|samples/|manifest.webmanifest|~offline|companion|e/|api/).*)",
+    "/((?!_next/static|_next/image|favicon.ico|sw.js|swe-worker|icons/|samples/|images/|manifest.webmanifest).*)",
   ],
 };

@@ -1,0 +1,81 @@
+.ndini-demo {
+  --bg: oklch(96% .012 80); --surface: oklch(99% .01 80); --surface-2: oklch(93% .016 80);
+  --ink: #302d2b; --muted: #6d655f; --border: #dfd6ca; --primary: #642b38; --primary-hover: #4f202c;
+  --primary-ink: #fffcf6; --primary-soft: #eedfe0; --focus: #642b38;
+  background: var(--bg); color: var(--ink); color-scheme:light; min-height:100dvh;
+  font-family: var(--font-ui), var(--font-atkinson), sans-serif; font-size:16px; line-height:1.55;
+}
+.ndini-demo * {box-sizing:border-box}
+.ndini-demo a {text-decoration:none}
+.ndini-demo button,.ndini-demo input,.ndini-demo textarea {font:inherit}
+.ndini-demo button,.ndini-demo a {touch-action:manipulation}
+.ndini-demo :is(a,button,input,textarea,summary):focus-visible {outline:3px solid var(--primary);outline-offset:4px}
+.ndini-demo h1,.ndini-demo h2,.ndini-demo h3 {text-wrap:balance}
+.ndini-demo p {text-wrap:pretty}
+.demo-wordmark {display:inline-flex;color:var(--primary);line-height:1}
+.demo-eyebrow {font-size:12px;letter-spacing:.12em;text-transform:uppercase;font-weight:600;color:var(--primary)}
+.demo-button {display:inline-flex;align-items:center;justify-content:center;gap:12px;min-height:48px;padding:12px 23px;background:var(--primary);color:var(--primary-ink);border:1px solid var(--primary);border-radius:6px;font-weight:600;transition:background .15s}
+.demo-button:hover {background:var(--primary-hover)}
+.demo-button.secondary {background:transparent;color:var(--primary)}
+.demo-button.secondary:hover {background:var(--primary-soft)}
+.demo-text-link {display:inline-flex;align-items:center;gap:10px;color:var(--primary);font-weight:600;min-height:48px}
+.demo-text-link:hover {text-decoration:underline;text-underline-offset:5px}
+.demo-fine {font-size:13px;color:var(--muted)}
+.landing-header {height:98px;display:flex;align-items:center;gap:60px;padding:0 5%;max-width:1600px;margin:auto}
+.landing-header nav {display:flex;gap:32px;font-size:15px;flex:1}
+.landing-account {display:flex;align-items:center;gap:20px}
+.landing-signin {padding:0 4px;white-space:nowrap}
+.landing-account .demo-button {white-space:nowrap}
+.landing-how {max-width:1100px;margin:0 auto;padding:80px 5% 20px;text-align:center}
+.landing-how h2 {font:500 40px/1.12 var(--font-editorial),Georgia,serif;letter-spacing:-1.5px;color:var(--primary);margin:18px 0 36px}
+.landing-how ol {list-style:none;padding:0;margin:0 0 36px;display:grid;grid-template-columns:repeat(3,1fr);gap:24px;text-align:left}
+.landing-how li {background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:26px 24px;display:flex;flex-direction:column;gap:14px;font-size:17px}
+.landing-how li span {width:40px;height:40px;border-radius:50%;background:var(--primary);color:var(--primary-ink);display:grid;place-items:center;font-weight:700}
+.landing-how-actions,.landing-invitation-actions {justify-content:center}
+.landing-header nav a {padding:12px 0}
+.landing-header nav a:hover {color:var(--primary);text-decoration:underline;text-underline-offset:5px}
+.landing-hero {display:grid;grid-template-columns:43% 57%;min-height:570px;max-width:1600px;margin:auto}
+.hero-copy {padding:55px 36px 55px max(32px,12%);align-self:center;position:relative;z-index:1}
+.hero-copy h1 {font-family:var(--font-editorial),Georgia,serif;font-size:clamp(46px,4.45vw,72px);line-height:1.03;letter-spacing:-.052em;font-weight:500;color:var(--primary);margin:20px 0 24px}
+.hero-description {font-size:20px;max-width:370px;line-height:1.5;margin-bottom:28px}
+.hero-actions {display:flex;gap:12px;flex-wrap:wrap}
+.hero-copy .demo-fine {margin-top:17px}
+.hero-photo {position:relative;margin:0;min-width:0;overflow:hidden;background:#d1c2ad}
+.hero-photo img {width:100%;height:100%;position:absolute;object-fit:cover;object-position:67% 50%}
+.hero-photo figcaption {position:absolute;bottom:0;left:0;right:0;background:var(--surface);padding:8px 20px;color:var(--muted);font-size:12px}
+.landing-intro {text-align:center;max-width:800px;padding:88px 24px 55px;margin:auto}
+.landing-intro h2,.journey-copy h2,.landing-invitation h2 {font:500 40px/1.12 var(--font-editorial),Georgia,serif;letter-spacing:-1.5px;color:var(--primary);margin:18px 0}
+.landing-intro>p:last-child {font-size:18px;max-width:600px;margin:auto;color:var(--muted)}
+.landing-journeys {max-width:1320px;margin:0 auto;padding:0 5% 85px;display:grid;gap:70px}
+.journey {display:grid;grid-template-columns:1fr 1.45fr;gap:65px;align-items:center;scroll-margin-top:24px}
+.journey-copy p {color:var(--muted);max-width:370px;font-size:18px}
+.companion-mini {background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:28px 32px;box-shadow:0 12px 30px #36251b0a}
+.companion-mini>p {text-align:center;font-family:var(--font-atkinson),sans-serif;font-weight:700;font-size:24px;margin-bottom:23px}
+.mini-tiles {display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.mini-tiles>span {display:flex;align-items:center;gap:14px;min-height:85px;border:1px solid var(--border);border-radius:7px;padding:12px;font-size:19px;font-weight:600}
+.mini-tiles svg {background:var(--primary);color:var(--primary-ink);width:52px;height:52px;padding:13px;border-radius:50%;flex-shrink:0}
+.mini-tiles img {width:52px;height:52px;object-fit:cover;border-radius:5px}
+.mini-home {display:flex;justify-content:center;align-items:center;gap:10px;font-size:13px;padding-top:24px;color:var(--muted)}
+.family-mini {background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:28px 32px;box-shadow:0 12px 30px #36251b0a}
+.mini-person {display:flex;align-items:center;gap:16px;padding-bottom:22px}
+.mini-person img {width:64px;height:64px;object-fit:cover;border-radius:6px}
+.mini-person strong {font:500 27px/1.2 var(--font-editorial),serif}
+.mini-person p {font-size:13px;color:var(--muted)}
+.mini-person svg {margin-left:auto;color:var(--primary)}
+.mini-row {display:grid;grid-template-columns:50px 1fr 1.4fr;gap:14px;padding:16px 10px;border-top:1px solid var(--border);font-size:14px;align-items:center}
+.mini-row time {font-variant-numeric:tabular-nums;color:var(--muted)}
+.mini-row small {color:var(--muted);font-size:13px}
+.mini-row.next {background:var(--primary-soft)}
+.landing-invitation {text-align:center;padding:55px 24px 65px;background:var(--primary-soft)}
+.landing-invitation p {color:var(--muted);margin:0 auto 25px;max-width:500px}
+.landing-footer {display:flex;align-items:center;gap:35px;padding:38px 5%;max-width:1600px;margin:auto}
+.landing-footer p {flex:1;font-size:13px;color:var(--muted);max-width:650px}
+.landing-footer>nav {display:flex;gap:22px;flex-wrap:wrap;font-size:14px;margin-left:auto}
+.landing-footer>nav a {color:var(--primary);min-height:44px;display:inline-flex;align-items:center}
+.landing-footer>nav a:hover {text-decoration:underline;text-underline-offset:4px}
+@media(min-width:1600px){.hero-copy{padding-left:80px}}
+@media(max-width:1000px){.landing-header{gap:30px}.landing-hero{grid-template-columns:48% 52%;min-height:520px}.hero-copy{padding:35px}.hero-description{font-size:18px}.hero-actions .demo-button{padding:12px 16px}.journey{gap:35px;grid-template-columns:1fr 1.2fr}.companion-mini,.family-mini{padding:22px}.mini-tiles>span{font-size:16px;gap:10px}.mini-row{gap:8px}}
+@media(max-width:760px){.landing-header{height:80px;padding:0 16px;justify-content:space-between;gap:10px}.landing-header nav{display:none}.landing-account{gap:6px}.landing-header .demo-button{font-size:13px;padding:10px 12px;min-height:44px}.landing-header .ndini-brand{font-size:26px}.landing-how{padding:52px 24px 10px}.landing-how h2{font-size:34px}.landing-how ol{grid-template-columns:1fr}.landing-footer>nav{margin-left:0}.landing-hero{display:flex;flex-direction:column}.hero-copy{padding:30px 24px 32px}.hero-copy h1{font-size:48px;max-width:420px;margin:15px 0 20px}.hero-description{font-size:18px;max-width:430px}.hero-actions{gap:10px}.hero-photo{height:350px}.hero-photo img{object-position:64% 50%}.landing-intro{padding:52px 24px 35px}.landing-intro h2,.journey-copy h2,.landing-invitation h2{font-size:34px}.landing-journeys{padding:0 24px 55px;gap:48px}.journey{grid-template-columns:1fr;gap:22px}.journey-copy p{max-width:100%;font-size:17px}.companion-mini,.family-mini{padding:20px 15px}.mini-tiles{gap:8px}.mini-tiles>span{font-size:16px;padding:10px;gap:10px}.mini-tiles svg,.mini-tiles img{width:42px;height:42px}.mini-row{font-size:13px;grid-template-columns:45px 1fr}.mini-row small{display:none}.landing-footer{align-items:flex-start;flex-wrap:wrap;padding:30px 24px;gap:20px}.landing-footer p{flex-basis:70%;font-size:12px}.landing-footer>span{margin-left:0}.landing-invitation{padding:38px 24px}}
+@media(max-width:400px){.landing-header .ndini-brand-word{display:none}}
+@media(max-width:360px){.hero-copy h1{font-size:42px}.hero-actions{flex-direction:column}.hero-photo{height:300px}.mini-tiles>span{font-size:14px;gap:7px}.mini-tiles svg,.mini-tiles img{width:36px;height:36px}.landing-header .demo-button svg{display:none}}
+@media(prefers-reduced-motion:reduce){.ndini-demo *{scroll-behavior:auto!important;transition:none!important;animation:none!important}}

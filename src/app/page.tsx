@@ -5,8 +5,11 @@ import { Logo } from "@/components/logo";
 import { t } from "@/i18n";
 import { getUser } from "@/lib/supabase/server";
 import { previewEnabled } from "@/lib/preview";
+import { DemoLanding } from "@/components/demo/landing";
+import "./demo/demo.css";
 
 export default async function LandingPage() {
+  if (previewEnabled) return <DemoLanding />;
   const { user } = previewEnabled ? { user: null } : await getUser();
   if (user) redirect("/home");
 
@@ -22,7 +25,6 @@ export default async function LandingPage() {
         <Logo className="size-16" />
         <div>
           <h1 className="text-5xl font-bold tracking-tight">{t("landing.title")}</h1>
-          <p className="text-muted">{t("app.meaning")}</p>
         </div>
       </div>
       <p className="max-w-2xl text-2xl leading-snug">{t("landing.lead")}</p>

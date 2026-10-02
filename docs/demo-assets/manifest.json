@@ -1,0 +1,62 @@
+[
+  {
+    "name": "family",
+    "source": {
+      "width": 1672,
+      "height": 941
+    },
+    "web": {
+      "width": 1672,
+      "height": 941,
+      "bytes": 222350
+    }
+  },
+  {
+    "name": "david",
+    "source": {
+      "width": 1254,
+      "height": 1254
+    },
+    "web": {
+      "width": 768,
+      "height": 768,
+      "bytes": 89764
+    }
+  },
+  {
+    "name": "sarah",
+    "source": {
+      "width": 1254,
+      "height": 1254
+    },
+    "web": {
+      "width": 768,
+      "height": 768,
+      "bytes": 84060
+    }
+  },
+  {
+    "name": "tendai",
+    "source": {
+      "width": 1254,
+      "height": 1254
+    },
+    "web": {
+      "width": 768,
+      "height": 768,
+      "bytes": 93006
+    }
+  },
+  {
+    "name": "memory",
+    "source": {
+      "width": 1672,
+      "height": 941
+    },
+    "web": {
+      "width": 1672,
+      "height": 941,
+      "bytes": 338956
+    }
+  }
+]

@@ -24,3 +24,8 @@ public/swe-worker*
 .DS_Store
 Thumbs.db
 tests/scratch/
+
+.vercel
+
+.vercel
+.env*

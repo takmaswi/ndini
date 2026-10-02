@@ -8,7 +8,11 @@
  * @module
  */
 
+import type * as accounts from "../accounts.js";
+import type * as circle from "../circle.js";
 import type * as demo from "../demo.js";
+import type * as lib from "../lib.js";
+import type * as password from "../password.js";
 
 import type {
   ApiFromModules,
@@ -17,7 +21,11 @@ import type {
 } from "convex/server";
 
 declare const fullApi: ApiFromModules<{
+  accounts: typeof accounts;
+  circle: typeof circle;
   demo: typeof demo;
+  lib: typeof lib;
+  password: typeof password;
 }>;
 
 /**
