@@ -1,6 +1,7 @@
 {
   "name": "ndini",
   "version": "1.0.0",
+  "license": "MIT",
   "private": true,
   "description": "Ndini: a companion and care circle app for people living with dementia",
   "scripts": {
